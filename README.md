@@ -88,3 +88,10 @@ Versioned PostgreSQL migrations are applied transactionally at startup. See
 backup, and explicitly guarded restore procedure. Do not expose the local
 Compose instance publicly; authentication and multi-user authorization remain
 prerequisites for internet-facing deployment.
+
+## Authenticated API
+
+For a self-hosted multi-user API, see [Authentication](AUTHENTICATION.md).
+The default remains trusted local-only mode; OIDC mode scopes stream, tree,
+and export to verified identities and requires a configured Keycloak realm.
+Interactive browser login is not yet enabled in OIDC mode.

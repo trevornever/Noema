@@ -72,6 +72,7 @@ class TurnPlan:
     node_id: str
     depth: int
     lineage: list[LineageNode]
+    storage_session_id: str | None = None
 
 
 async def orchestrate_turn(
@@ -120,7 +121,7 @@ async def orchestrate_turn(
         narrative = "".join(parts).strip()
         await store.insert_node(
             node_id=node_id,
-            session_id=req.session_id,
+            session_id=plan.storage_session_id or req.session_id,
             parent_id=req.parent_id,
             depth=plan.depth,
             mode=req.mode.value,

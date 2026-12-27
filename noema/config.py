@@ -21,7 +21,7 @@ def _env_float(name: str, default: float) -> float:
     return value
 
 
-def _env_bool(name: str, default: bool) -> bool:
+def _env_bool(name: str, default: bool | None) -> bool | None:
     raw = os.getenv(name)
     if raw is None or raw.strip() == "":
         return default
@@ -57,6 +57,12 @@ class Settings:
         default_factory=lambda: os.getenv("NOEMA_DB_PATH", str(PROJECT_DIR / "noema_memory.db"))
     )
     database_url: str = field(default_factory=lambda: os.getenv("NOEMA_DATABASE_URL", ""))
+    auth_mode: str = field(default_factory=lambda: os.getenv("NOEMA_AUTH_MODE", "local"))
+    auth_issuer: str = field(default_factory=lambda: os.getenv("NOEMA_AUTH_ISSUER", ""))
+    auth_introspection_url: str = field(default_factory=lambda: os.getenv("NOEMA_AUTH_INTROSPECTION_URL", ""))
+    auth_client_id: str = field(default_factory=lambda: os.getenv("NOEMA_AUTH_CLIENT_ID", ""))
+    auth_client_secret: str = field(default_factory=lambda: os.getenv("NOEMA_AUTH_CLIENT_SECRET", ""), repr=False)
+    auth_audience: str = field(default_factory=lambda: os.getenv("NOEMA_AUTH_AUDIENCE", ""))
     cors_origins: tuple[str, ...] = field(
         default_factory=lambda: _env_list("NOEMA_CORS_ORIGINS", "*")
     )
@@ -80,9 +86,7 @@ class Settings:
     # No key defaults to mock mode for a safe zero-config start. Set false for local
     # OpenAI-compatible servers (for example Ollama) that do not require a key.
     llm_mock_mode: bool | None = field(
-        default_factory=lambda: (
-            _env_bool("LLM_MOCK_MODE", False) if os.getenv("LLM_MOCK_MODE") is not None else None
-        )
+        default_factory=lambda: _env_bool("LLM_MOCK_MODE", None)
     )
     llm_base_url: str = field(
         default_factory=lambda: os.getenv("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")

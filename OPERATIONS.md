@@ -30,7 +30,7 @@ docker compose stop noema
 # Copy your SQLite file into the project directory if it is elsewhere.
 NOEMA_DATABASE_URL='postgresql://noema:YOUR_PASSWORD@localhost:5433/noema' \
   python -m noema.import_sqlite ./noema_memory.db --dry-run
-NOEMA_DATABASE_URL='postgresql://noema:YOUR_PASSWORD@localhost:5432/noema' \
+NOEMA_DATABASE_URL='postgresql://noema:YOUR_PASSWORD@localhost:5433/noema' \
   python -m noema.import_sqlite ./noema_memory.db
 docker compose start noema
 ```
@@ -57,7 +57,7 @@ Restore replaces matching database objects and data. First take a fresh backup,
 then explicitly confirm:
 
 ```bash
-./scripts/backup.sh
+sh scripts/backup.sh
 CONFIRM_RESTORE=YES sh scripts/restore.sh ./backups/noema-YYYYMMDDTHHMMSSZ.dump
 ```
 
